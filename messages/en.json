@@ -1,9 +1,32 @@
 {
-    "HomePage": {
-      "title": "Be the next business that gets paid on time, every time.",
-      "subtitle": "Track pending invoices, deploy automated smart reminders via WhatsApp, and collect funds globally.",
-      "login": "Log In",
-      "startTrial": "Start Free Trial",
-      "dashboard": "Go to Dashboard"
-    }
+  "HomePage": {
+    "title": "Be the next business that gets paid on time, every time.",
+    "subtitle": "Track pending invoices, deploy automated smart reminders via WhatsApp, and collect funds globally.",
+    "login": "Log In",
+    "startTrial": "Start Free Trial",
+    "dashboard": "Go to Dashboard"
+  },
+  "LitePDF": {
+    "headline": "PDF tools everyone needs — without the Adobe bill.",
+    "subhead": "Merge, split, and compress in your browser. Private by default. Pro from ₹149/month.",
+    "ctaPrimary": "Merge a PDF free",
+    "ctaSecondary": "See pricing",
+    "toolsHeading": "Three tools. One job each.",
+    "toolsSub": "Start free — five operations a day. Upgrade when you outgrow the limit.",
+    "mergeTitle": "Merge PDF",
+    "mergeDesc": "Combine multiple PDFs into a single clean file.",
+    "splitTitle": "Split PDF",
+    "splitDesc": "Extract the exact pages you need with simple ranges.",
+    "compressTitle": "Compress PDF",
+    "compressDesc": "Repack heavy files so they are easier to share.",
+    "openTool": "Open tool →",
+    "whyHeading": "Why LitePDF",
+    "whySub": "Mass utility. Honest price. Built for India first.",
+    "why1Title": "Runs in your browser",
+    "why1Body": "MVP tools process files on your device — nothing uploaded for merge, split, or compress.",
+    "why2Title": "Priced for everyone",
+    "why2Body": "Free daily quota, then ₹149/month Pro. Teams from ₹999. Razorpay UPI ready.",
+    "why3Title": "Roadmap that matters",
+    "why3Body": "OCR, PDF ↔ Word, and e-sign come next — still far cheaper than Adobe."
   }
+}

@@ -12,15 +12,848 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* —— LitePDF design system —— */
+.litepdf {
+  --lp-ink: #10241c;
+  --lp-ink-soft: #2a4638;
+  --lp-mist: #e7f2ec;
+  --lp-paper: #f4faf6;
+  --lp-leaf: #1f7a4d;
+  --lp-leaf-deep: #145c39;
+  --lp-sun: #e8a317;
+  --lp-line: rgba(16, 36, 28, 0.12);
+  --lp-danger: #b42318;
+  --lp-ok: #147a45;
+
+  min-height: 100%;
+  color: var(--lp-ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #cfe8da 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #d9efe4 0%, transparent 50%),
+    linear-gradient(180deg, var(--lp-paper) 0%, #eef6f1 45%, #e4f0ea 100%);
+  font-family: var(--font-litepdf-sans), var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.litepdf * {
+  box-sizing: border-box;
+}
+
+.litepdf-main {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 4rem;
+}
+
+.litepdf-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--lp-line);
+  background: rgba(244, 250, 246, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+.litepdf-header-inner {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  min-height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.litepdf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--lp-ink);
+}
+
+.litepdf-brand-mark {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  display: grid;
+  place-items: center;
+  background: var(--lp-ink);
+  color: #dff5e8;
+  font-family: var(--font-litepdf-display), Georgia, serif;
+  font-weight: 700;
+}
+
+.litepdf-brand-text {
+  font-family: var(--font-litepdf-display), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.litepdf-brand-text span {
+  color: var(--lp-leaf);
+}
+
+.litepdf-nav {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.litepdf-nav-link {
+  text-decoration: none;
+  color: var(--lp-ink-soft);
+  font-size: 0.92rem;
+  font-weight: 550;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.litepdf-nav-link:hover,
+.litepdf-nav-link.is-active {
+  background: rgba(31, 122, 77, 0.12);
+  color: var(--lp-leaf-deep);
+}
+
+.litepdf-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.litepdf-locale {
+  display: inline-flex;
+  border: 1px solid var(--lp-line);
+  border-radius: 0.55rem;
+  overflow: hidden;
+  background: white;
+}
+
+.litepdf-locale-btn {
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.35rem 0.5rem;
+  color: var(--lp-ink-soft);
+}
+
+.litepdf-locale-btn.is-active {
+  background: var(--lp-ink);
+  color: #e8f7ef;
+}
+
+.litepdf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  border-radius: 0.75rem;
+  background: var(--lp-leaf);
+  color: white;
+  font-weight: 650;
+  font-size: 0.95rem;
+  padding: 0.7rem 1.15rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 10px 24px rgba(20, 92, 57, 0.18);
+}
+
+.litepdf-btn:hover {
+  background: var(--lp-leaf-deep);
+  transform: translateY(-1px);
+}
+
+.litepdf-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.litepdf-btn-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  box-shadow: none;
+}
+
+.litepdf-btn-lg {
+  padding: 0.9rem 1.35rem;
+  font-size: 1rem;
+}
+
+.litepdf-btn-ghost {
+  background: transparent;
+  color: var(--lp-ink);
+  border: 1px solid var(--lp-line);
+  box-shadow: none;
+}
+
+.litepdf-btn-ghost:hover {
+  background: rgba(16, 36, 28, 0.04);
+}
+
+.litepdf-btn-block {
+  width: 100%;
+}
+
+.litepdf-brand-hero {
+  font-family: var(--font-litepdf-display), Georgia, serif;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin: 0 0 1rem;
+  color: var(--lp-ink);
+  animation: litepdf-rise 700ms ease both;
+}
+
+.litepdf-display {
+  font-family: var(--font-litepdf-display), Georgia, serif;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0;
+  max-width: 16ch;
+  animation: litepdf-rise 800ms 80ms ease both;
+}
+
+.litepdf-lead {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  color: var(--lp-ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  animation: litepdf-rise 850ms 140ms ease both;
+}
+
+.litepdf-hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2rem 0 3rem;
+  min-height: min(78vh, 720px);
+}
+
+.litepdf-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  animation: litepdf-rise 900ms 200ms ease both;
+}
+
+.litepdf-hero-visual {
+  position: relative;
+  height: 280px;
+  animation: litepdf-float 5.5s ease-in-out infinite;
+}
+
+.litepdf-doc {
+  position: absolute;
+  inset: auto;
+  width: min(240px, 70%);
+  height: 300px;
+  border-radius: 1rem;
+  border: 1px solid rgba(16, 36, 28, 0.1);
+  background: linear-gradient(160deg, #ffffff 0%, #f2faf5 100%);
+  box-shadow: 0 24px 50px rgba(16, 36, 28, 0.12);
+}
+
+.litepdf-doc-back {
+  left: 18%;
+  top: 24px;
+  transform: rotate(-8deg);
+  opacity: 0.7;
+}
+
+.litepdf-doc-mid {
+  left: 28%;
+  top: 12px;
+  transform: rotate(4deg);
+  opacity: 0.85;
+  background: linear-gradient(160deg, #f7fffb 0%, #e7f6ee 100%);
+}
+
+.litepdf-doc-front {
+  left: 38%;
+  top: 0;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.litepdf-doc-front span {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(16, 36, 28, 0.1);
+}
+
+.litepdf-doc-front span:nth-child(2) {
+  width: 78%;
+}
+
+.litepdf-doc-front span:nth-child(3) {
+  width: 62%;
+}
+
+.litepdf-doc-stamp {
+  margin-top: auto !important;
+  width: fit-content !important;
+  height: auto !important;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.4rem !important;
+  background: var(--lp-sun) !important;
+  color: #3a2a00;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.litepdf-section {
+  padding: 2.5rem 0 1rem;
+}
+
+.litepdf-section-head {
+  margin-bottom: 1.75rem;
+}
+
+.litepdf-section-title {
+  font-family: var(--font-litepdf-display), Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.litepdf-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-leaf-deep);
+}
+
+.litepdf-tool-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.litepdf-tool-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 1.35rem 1.4rem;
+  border-radius: 1.1rem;
+  border: 1px solid var(--lp-line);
+  background: rgba(255, 255, 255, 0.72);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.litepdf-tool-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(31, 122, 77, 0.35);
+  box-shadow: 0 16px 36px rgba(16, 36, 28, 0.08);
+}
+
+.litepdf-tool-card h3 {
+  margin: 0;
+  font-family: var(--font-litepdf-display), Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.litepdf-tool-card p {
+  margin: 0.55rem 0 1rem;
+  color: var(--lp-ink-soft);
+  line-height: 1.5;
+}
+
+.litepdf-tool-card span {
+  font-weight: 650;
+  color: var(--lp-leaf-deep);
+}
+
+.litepdf-tool-card--merge {
+  border-top: 3px solid var(--lp-leaf);
+}
+
+.litepdf-tool-card--split {
+  border-top: 3px solid #2f6fed;
+}
+
+.litepdf-tool-card--compress {
+  border-top: 3px solid var(--lp-sun);
+}
+
+.litepdf-promise-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.litepdf-promise-list li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--lp-line);
+}
+
+.litepdf-promise-list strong {
+  font-family: var(--font-litepdf-display), Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.litepdf-promise-list span {
+  color: var(--lp-ink-soft);
+  line-height: 1.55;
+}
+
+.litepdf-tool {
+  width: min(720px, 100%);
+  margin: 0 auto;
+}
+
+.litepdf-tool-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.litepdf-tool-title {
+  font-family: var(--font-litepdf-display), Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin: 0.2rem 0 0.4rem;
+  letter-spacing: -0.03em;
+}
+
+.litepdf-tool-subtitle {
+  margin: 0;
+  color: var(--lp-ink-soft);
+  max-width: 36rem;
+  line-height: 1.55;
+}
+
+.litepdf-quota {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.9rem;
+  background: white;
+  border: 1px solid var(--lp-line);
+}
+
+.litepdf-quota-count {
+  font-family: var(--font-litepdf-display), Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--lp-leaf-deep);
+  line-height: 1;
+}
+
+.litepdf-quota-label {
+  display: grid;
+  font-size: 0.8rem;
+  color: var(--lp-ink-soft);
+  line-height: 1.3;
+}
+
+.litepdf-quota-label a {
+  color: var(--lp-leaf-deep);
+  font-weight: 650;
+}
+
+.litepdf-tool-body {
+  padding: 1.25rem;
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--lp-line);
+}
+
+.litepdf-tool-foot {
+  margin: 1rem 0 0;
+  font-size: 0.88rem;
+  color: var(--lp-ink-soft);
+  line-height: 1.5;
+}
+
+.litepdf-dropzone {
+  display: grid;
+  place-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1.5px dashed rgba(31, 122, 77, 0.35);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #f7fcf9 0%, #eef8f2 100%);
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.litepdf-dropzone:hover,
+.litepdf-dropzone.is-dragging {
+  border-color: var(--lp-leaf);
+  background: #eaf7f0;
+  transform: scale(1.01);
+}
+
+.litepdf-dropzone-icon {
+  color: var(--lp-leaf-deep);
+  margin-bottom: 0.35rem;
+}
+
+.litepdf-dropzone-label {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.litepdf-dropzone-hint {
+  font-size: 0.88rem;
+  color: var(--lp-ink-soft);
+}
+
+.litepdf-file-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.litepdf-file-list li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  background: #f3faf6;
+  border: 1px solid var(--lp-line);
+}
+
+.litepdf-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.litepdf-file-meta {
+  font-size: 0.8rem;
+  color: var(--lp-ink-soft);
+}
+
+.litepdf-file-remove {
+  border: none;
+  background: transparent;
+  color: var(--lp-danger);
+  font-weight: 650;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.litepdf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.1rem;
+}
+
+.litepdf-field {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-weight: 650;
+}
+
+.litepdf-field input {
+  width: 100%;
+  border: 1px solid var(--lp-line);
+  border-radius: 0.7rem;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  background: white;
+}
+
+.litepdf-field small {
+  font-weight: 500;
+  color: var(--lp-ink-soft);
+}
+
+.litepdf-error {
+  margin: 0.85rem 0 0;
+  color: var(--lp-danger);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.litepdf-success {
+  margin: 0.85rem 0 0;
+  color: var(--lp-ok);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.litepdf-muted {
+  margin: 0.55rem 0 0;
+  color: var(--lp-ink-soft);
+  font-size: 0.85rem;
+}
+
+.litepdf-pricing .litepdf-display {
+  max-width: 18ch;
+}
+
+.litepdf-pricing-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.litepdf-price-card {
+  position: relative;
+  padding: 1.4rem;
+  border-radius: 1.15rem;
+  border: 1px solid var(--lp-line);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.litepdf-price-card.is-featured {
+  border-color: rgba(31, 122, 77, 0.45);
+  box-shadow: 0 18px 40px rgba(20, 92, 57, 0.12);
+  background: linear-gradient(180deg, #ffffff 0%, #eef8f2 100%);
+}
+
+.litepdf-price-badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lp-leaf-deep);
+  background: rgba(31, 122, 77, 0.12);
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+}
+
+.litepdf-price-card h2 {
+  margin: 0;
+  font-family: var(--font-litepdf-display), Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.litepdf-price-blurb {
+  margin: 0.4rem 0 1rem;
+  color: var(--lp-ink-soft);
+  font-size: 0.92rem;
+}
+
+.litepdf-price-amount {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.litepdf-price-amount span {
+  font-family: var(--font-litepdf-display), Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.litepdf-price-amount small {
+  color: var(--lp-ink-soft);
+  font-size: 0.9rem;
+}
+
+.litepdf-price-yearly {
+  margin: 0.25rem 0 0;
+  color: var(--lp-leaf-deep);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.litepdf-price-card ul {
+  list-style: none;
+  margin: 1.1rem 0 1.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.litepdf-price-card li {
+  position: relative;
+  padding-left: 1.15rem;
+  color: var(--lp-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.litepdf-price-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--lp-leaf);
+}
+
+.litepdf-pricing-note {
+  margin: 1.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--lp-ink-soft);
+}
+
+.litepdf-pricing-note code {
+  font-size: 0.84rem;
+  background: rgba(16, 36, 28, 0.06);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+}
+
+.litepdf-footer {
+  border-top: 1px solid var(--lp-line);
+  padding: 1.5rem 1rem 2rem;
+  text-align: center;
+  color: var(--lp-ink-soft);
+  font-size: 0.9rem;
+}
+
+.litepdf-footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.litepdf-footer-links a {
+  color: var(--lp-ink-soft);
+  text-decoration: none;
+}
+
+.litepdf-footer-links a:hover {
+  color: var(--lp-leaf-deep);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes litepdf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes litepdf-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (min-width: 768px) {
+  .litepdf-nav {
+    display: flex;
+  }
+
+  .litepdf-hero {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+  }
+
+  .litepdf-tool-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .litepdf-promise-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .litepdf-promise-list li {
+    border-top: none;
+    padding: 0;
+  }
+
+  .litepdf-pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+
+  .litepdf-hero-visual {
+    height: 340px;
+  }
+
+  .litepdf-doc {
+    width: 250px;
+    height: 320px;
+  }
+}
+
+@media (max-width: 767px) {
+  .litepdf-header-actions .litepdf-btn-sm {
+    display: none;
+  }
+
+  .litepdf-file-list li {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "name remove"
+      "meta remove";
+  }
+
+  .litepdf-file-name {
+    grid-area: name;
+  }
+
+  .litepdf-file-meta {
+    grid-area: meta;
+  }
+
+  .litepdf-file-remove {
+    grid-area: remove;
+  }
 }

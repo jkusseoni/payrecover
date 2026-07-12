@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PayRecover + LitePDF
 
-## Getting Started
+Next.js app with two surfaces:
 
-First, run the development server:
+- **PayRecover** — invoice tracking, reminders, Razorpay/PayPal billing (`/`)
+- **LitePDF** — affordable PDF toolkit MVP (`/tools`)
+
+## LitePDF MVP
+
+Browser-side PDF tools built with `pdf-lib`:
+
+| Route | Tool |
+|-------|------|
+| `/en/tools` | Landing |
+| `/en/tools/merge` | Merge PDFs |
+| `/en/tools/split` | Split by page ranges |
+| `/en/tools/compress` | Repack / optimize |
+| `/en/tools/pricing` | Free · Pro ₹149 · Team ₹999 |
+
+Hindi locale: swap `en` → `hi`.
+
+### Before launch
+
+1. Replace Razorpay placeholder links in `lib/litepdf-plans.js`
+2. Wire auth + real Pro entitlements (currently free quota is `localStorage`)
+3. Add server-side compress / OCR / e-sign for Pro
+
+### Dev
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000/en/tools](http://localhost:3000/en/tools)

@@ -242,6 +242,21 @@ export default function LandingPage() {
         </div>
       )}
 
+      {/* LitePDF scaffold entry */}
+      <div className="border-b border-emerald-200 bg-emerald-50">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-3 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <p className="text-sm text-emerald-950">
+            <span className="font-semibold">New:</span> LitePDF MVP — merge, split, compress PDFs in your browser from ₹0.
+          </p>
+          <Link
+            href="/tools"
+            className="inline-flex h-9 items-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800"
+          >
+            Open LitePDF
+          </Link>
+        </div>
+      </div>
+
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-white">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-50 via-white to-white" />
