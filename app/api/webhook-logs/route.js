@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 function buildLast7DaysChart(logs) {
   const days = [];
@@ -35,6 +35,7 @@ function buildLast7DaysChart(logs) {
 
 export async function GET() {
   try {
+    const supabase = getSupabaseAdmin();   
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
     sevenDaysAgo.setHours(0, 0, 0, 0);
